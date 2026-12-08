@@ -147,7 +147,7 @@ body {
 }
 
 .login-card {
-    background-color: var(--taupe-container);
+    background-color: var( --taupe-field);
     border-radius: 26px;
     padding: 24px 20px;
     margin-bottom: 16px;
