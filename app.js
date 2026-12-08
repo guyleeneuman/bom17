@@ -664,7 +664,7 @@ function renderTasksFeed() {
             </div>
 
             <div class="task-card-inner">
-                <h4 class="task-title-text">${task.archived ? "✓ " : ""}${escapeHTML(task.description)}</h4>
+                <h4 class="task-title-text">${task.archived ? " " : ""}${escapeHTML(task.description)}</h4>
                 ${task.notes ? `<p class="task-notes-text">${escapeHTML(task.notes)}</p>` : ""}
                 <span class="task-creator-indicator">נוצר על ידי: ${escapeHTML(creatorName)}</span>
                 
@@ -814,7 +814,7 @@ function renderWeeklyAgendaGantt(gridArea, rangeLabel, tasks) {
                             return `
                                 <div class="agenda-task-row ${status.cls}" data-task-id="${escapeHTML(task.id)}">
                                     <div class="agenda-task-top">
-                                        <span class="agenda-task-name">${task.archived ? "✓ " : ""}${escapeHTML(task.description)}</span>
+                                        <span class="agenda-task-name">${task.archived ? " " : ""}${escapeHTML(task.description)}</span>
                                         <span class="agenda-status-tag ${status.cls}">${escapeHTML(status.label)}</span>
                                     </div>
                                     <div class="agenda-task-meta">
@@ -913,7 +913,7 @@ function renderMonthlyCalendarView(gridArea, rangeLabel, tasks) {
             return `
                 <div class="agenda-task-row ${status.cls}" data-task-id="${escapeHTML(task.id)}">
                     <div class="agenda-task-top">
-                        <span class="agenda-task-name">${task.archived ? "✓ " : ""}${escapeHTML(task.description)}</span>
+                        <span class="agenda-task-name">${task.archived ? "" : ""}${escapeHTML(task.description)}</span>
                         <span class="agenda-status-tag ${status.cls}">${escapeHTML(status.label)}</span>
                     </div>
                     <div class="agenda-task-meta">
