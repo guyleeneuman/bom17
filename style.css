@@ -4,7 +4,7 @@
     --bg-cream: #FCF9F0;
     --surface-white: #FBF4DF;
     --taupe-card: #443c23;
-    --taupe-field: #e8d8b8;
+    --taupe-field: #b6a990;
     --taupe-container: #FCF9F0;
     --espresso-dark: #5C4318;
     --espresso-hover: #422F0E;
@@ -147,7 +147,7 @@ body {
 }
 
 .login-card {
-    background-color: var( --taupe-field);
+    background-color: var(--taupe-container);
     border-radius: 26px;
     padding: 24px 20px;
     margin-bottom: 16px;
@@ -402,6 +402,12 @@ body {
     white-space: nowrap;
 }
 
+.deadline-tag.ongoing-tag {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    font-weight: 700;
+}
+
 .task-card-inner {
     background-color: var(--bg-cream);
     border-radius: 20px;
@@ -583,6 +589,10 @@ body.dark-mode .task-card-outer.overdue {
     color: #FFFFFF;
 }
 
+.taupe-field.is-hidden-by-ongoing {
+    display: none;
+}
+
 .taupe-field.textarea-field,
 .taupe-field.multi-assignee-field {
     border-radius: 22px;
@@ -590,6 +600,31 @@ body.dark-mode .task-card-outer.overdue {
     padding: 13px 16px;
     flex-direction: column;
     gap: 8px;
+}
+
+.ongoing-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.ongoing-toggle-label input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--espresso-dark);
+    cursor: pointer;
+}
+
+.ongoing-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ongoing-toggle-text small {
+    opacity: 0.85;
+    font-size: 0.76rem;
 }
 
 .field-icon {
@@ -1162,7 +1197,7 @@ body.dark-mode .task-card-outer.overdue {
     padding: 4px 0;
 }
 
-/* ================= דשבורד על למנהלים (בצבעי המערכת) ================= */
+/* ================= דשבורד על למנהלים וגרפים (בצבעי המערכת) ================= */
 .admin-dashboard {
     display: flex;
     flex-direction: column;
@@ -1179,7 +1214,7 @@ body.dark-mode .task-card-outer.overdue {
 
 .kpi-card {
     background: var(--bg-cream);
-    color: #FFFFFF;
+    color: var(--text);
     border: 1px solid var(--border-subtle);
     border-radius: 20px;
     padding: 14px;
@@ -1225,6 +1260,78 @@ body.dark-mode .task-card-outer.overdue {
     justify-content: space-between;
 }
 
+.donut-chart-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--bg-cream);
+    color: var(--text-ink);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.donut-svg-box {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+}
+
+.donut-center-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: var(--text-ink);
+}
+
+.donut-center-text strong {
+    font-size: 1.08rem;
+    line-height: 1.1;
+}
+
+.donut-center-text span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.donut-legend {
+    flex: 1;
+    min-width: 165px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.donut-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+}
+
+.donut-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.donut-label {
+    flex: 1;
+}
+
+.chart-empty-state {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
 .workload-list {
     display: flex;
     flex-direction: column;
@@ -1252,13 +1359,16 @@ body.dark-mode .task-card-outer.overdue {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
     font-size: 0.82rem;
     font-weight: 700;
 }
 
 .workload-badges {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 5px;
     font-size: 0.72rem;
 }
 
@@ -1269,10 +1379,12 @@ body.dark-mode .task-card-outer.overdue {
 }
 
 .mini-badge.open { background: rgba(82, 74, 107, 0.16); color: #524a6b; }
+.mini-badge.ongoing { background: rgba(140, 109, 98, 0.2); color: var(--espresso-dark); }
 .mini-badge.overdue { background: rgba(201, 59, 59, 0.16); color: #B82C2C; }
 .mini-badge.done { background: rgba(46, 125, 91, 0.16); color: var(--done-accent); }
 
 body.dark-mode .mini-badge.open { color: #C9C2E6; }
+body.dark-mode .mini-badge.ongoing { color: var(--surface-white); }
 body.dark-mode .mini-badge.overdue { color: #FF8A8A; }
 
 .workload-bar-bg {
@@ -1289,6 +1401,11 @@ body.dark-mode .mini-badge.overdue { color: #FF8A8A; }
     height: 100%;
 }
 
+.workload-bar-fill-ongoing {
+    background: #8c6d62;
+    height: 100%;
+}
+
 .workload-bar-fill-overdue {
     background: #C93B3B;
     height: 100%;
@@ -1302,7 +1419,7 @@ body.dark-mode .mini-badge.overdue { color: #FF8A8A; }
     padding: 9px 11px;
     border-radius: 14px;
     background: var(--bg-cream);
-    color: var(--text);;
+    color: var(--text);
     border-right: 4px solid #C93B3B;
     margin-bottom: 8px;
     cursor: pointer;
@@ -1330,4 +1447,132 @@ body.dark-mode .mini-badge.overdue { color: #FF8A8A; }
 .urgent-item-sub {
     font-size: 0.72rem;
     color: var(--text-muted);
+}
+
+/* ================= התאמה מלאה למחשב (Desktop / Tablet) ================= */
+@media (min-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .mobile-shell {
+        max-width: 1120px;
+        min-height: calc(100vh - 40px);
+        border-radius: 28px;
+    }
+
+    .screen {
+        padding: 18px 36px 40px;
+    }
+
+    /* מסך התחברות מאוזן במחשב */
+    #loginScreen {
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+        justify-content: center;
+    }
+
+    #mainEmblemImg {
+        width: 240px;
+    }
+
+    /* סרגל ניווט וכלים מרווח */
+    .tabs-nav {
+        gap: 24px;
+        justify-content: flex-start;
+    }
+
+    .tab-btn {
+        font-size: 1rem;
+        padding: 10px 6px;
+    }
+
+    .sort-bar {
+        gap: 14px;
+    }
+
+    /* כרטיסיות משימה ב-2 עמודות בדסקטופ */
+    .tasks-feed {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding-bottom: 96px;
+    }
+
+    .task-card-outer {
+        height: 100%;
+    }
+
+    .task-card-inner {
+        flex: 1;
+    }
+
+    /* דשבורד על וגרפים רחבים וברורים */
+    .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .donut-chart-wrap {
+        padding: 18px 22px;
+        gap: 28px;
+    }
+
+    .donut-svg-box {
+        width: 132px;
+        height: 132px;
+    }
+
+    .donut-svg-box svg {
+        width: 132px;
+        height: 132px;
+    }
+
+    .donut-legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+        gap: 10px 20px;
+    }
+
+    /* גאנט שבועית וחודשית רחב */
+    .gantt-wrapper {
+        padding: 20px;
+        padding-bottom: 96px;
+    }
+
+    .weekly-agenda-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .month-day-cell {
+        min-height: 64px;
+    }
+
+    /* מודאל נוח יותר במחשב */
+    .modal-card {
+        max-width: 520px;
+        padding: 24px;
+    }
+
+    .assignees-checklist {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-height: 180px;
+    }
+
+    /* כפתור הוספה צף בתוך המעטפת הרחבה */
+    .fab-add {
+        bottom: 28px;
+        right: max(36px, calc(50% - 524px));
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (min-width: 1180px) {
+    .fab-add {
+        right: calc(50% - 524px);
+    }
 }
