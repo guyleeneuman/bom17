@@ -1266,7 +1266,7 @@ function exportTasksToPdf(period = "weekly", offset = 0) {
             </style>
         </head>
         <body>
-            <h1>${escapeHTML(periodTitle)} | בו"ם גדוד 450</h1>
+            <h1>${escapeHTML(periodTitle)} | בו"ם גדוד 17</h1>
             <div class="meta">טווח: <strong>${escapeHTML(label)}</strong> • הופק עבור: <strong>${escapeHTML(currentUser.displayName)}</strong> • סה"כ משימות: <strong>${scopedTasks.length}</strong></div>
             <table>
                 <thead>
