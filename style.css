@@ -5,7 +5,7 @@
     --surface-white: #FBF4DF;
     --taupe-card: #443c23;
     --taupe-field: #b6a990;
-    --taupe-container: #FCF9F0;
+    --taupe-container: #f7f3e8;
     --espresso-dark: #5C4318;
     --espresso-hover: #422F0E;
     --text-ink: #241C0C;
@@ -21,6 +21,7 @@
     --done-accent: #2E7D5B;
     --shadow-shell: rgba(36, 28, 12, 0.08);
     --text: #241C0C;
+    --login-container: #8e6800;
 }
 
 /* Dark Mode - חום-זהוב עמוק וחם */
@@ -46,6 +47,7 @@ body.dark-mode {
     --done-accent: #52B788;
     --shadow-shell: rgba(0, 0, 0, 0.45);
     --text: #fffdfa;
+    --login-container: #3B2D14;
 
 }
 
@@ -147,7 +149,7 @@ body {
 }
 
 .login-card {
-    background-color: var(--taupe-container);
+    background-color: var(--login-container);
     border-radius: 26px;
     padding: 24px 20px;
     margin-bottom: 16px;
@@ -155,7 +157,7 @@ body {
 
 .login-prompt {
     text-align: center;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 0.92rem;
     font-weight: 500;
     margin-bottom: 16px;

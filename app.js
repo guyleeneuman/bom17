@@ -33,7 +33,7 @@ const USERS = [
     { id: "u41", username: "ינוןחנוקר", password: "חנוקרינון", displayName: "קשר''ג", avatar: "" },
     { id: "u42", username: "קולמןלניקס", password: "לניקסקולמן", displayName: "סקשר''ג", avatar: "" },
     { id: "u43", username: "שיראלייוספוב", password: "יוספובשיראל", displayName: "שלישה", avatar: "" },
-    { id: "u44", username: "עומרבוים", password: "בויםעומר", displayName: "ק. אג''ם", avatar: "" },
+    { id: "u44", username: "עומרבוים", password: "בויםעומר", displayName: "קמב''ץ", avatar: "" },
     { id: "u45", username: "תמרטנא", password: "טנאתמר", displayName: "קמ''נית", avatar: "" },
     { id: "u46", username: "רנאללוטטי", password: "לוטטירנאל", displayName: "קרפ''ג", avatar: "" },
     { id: "u47", username: "עינבלוינוביץ", password: "לוינוביץעינב", displayName: "ק. חינוך", avatar: "" },
@@ -48,7 +48,7 @@ const USERS = [
     { id: "u56", username: "עמיתחרן", password: "חרןעמית", displayName: "מג''ד", avatar: "" }
 ];
 
-const ADMIN_USER_IDS = ["u34", "u56"];
+const ADMIN_USER_IDS = ["u34", "u56", "u44"];
 const ALLOWED_USER_IDS = new Set(USERS.map(u => u.id));
 
 function isAdminUser(user) {
